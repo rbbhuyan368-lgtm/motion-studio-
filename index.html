@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+history.scrollRestoration = 'manual'
+if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+  if (location.hash) history.replaceState(history.state, '', location.pathname + location.search)
+  addEventListener('pageshow', event => {
+    if (!event.persisted) window.scrollTo({top:0, left:0, behavior:'instant'})
+  }, {once:true})
+}
+</script>
+<meta name="theme-color" content="#e1e1e1">
+<title>Mazharul Haque Pallab — Motion Studio</title>
+<meta name="description" content="Mazharul Haque Pallab creates product ads, short videos and motion graphics at Motion Studio.">
+<link rel="icon" href="assets/wikala.svg">
+<link rel="preload" as="font" type="font/woff2" href="fonts/instrument-serif-400-normal.woff2" crossorigin>
+<link rel="preload" as="image" href="assets/gold.webp" fetchpriority="high">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="motion.css">
+<script defer src="app.js"></script>
+<script defer src="motion.js"></script>
+</head>
+<body>
+<div class="intro" aria-hidden="true"><img src="assets/intro-curve.svg" alt=""><img src="assets/intro-loop.svg" alt=""><div><img src="assets/wikala.svg" alt="" width="108" height="96" fetchpriority="high"><span>Motion Studio</span></div></div>
+<main>
+<section id="home" class="scene opening">
+<div class="stage">
+ <div class="posters" aria-hidden="true"><section class="belt"><img src="assets/studio-1.webp" alt=""><img src="assets/studio-2.webp" alt=""><img src="assets/studio-0.webp" alt=""><img src="assets/studio-5.webp" alt=""><img src="assets/studio-3.webp" alt=""><img src="assets/studio-4.webp" alt=""><img src="assets/studio-7.webp" alt=""><img src="assets/studio-6.webp" alt=""><img src="assets/studio-1.webp" alt=""><img src="assets/studio-2.webp" alt=""><img src="assets/studio-0.webp" alt=""><img src="assets/studio-5.webp" alt=""><img src="assets/studio-3.webp" alt=""><img src="assets/studio-4.webp" alt=""><img src="assets/studio-7.webp" alt=""><img src="assets/studio-6.webp" alt=""></section></div>
+ <div class="hero">
+ <header>
+  <a href="#home" class="brand"><img src="assets/wikala.svg" alt="">Motion Studio</a>
+  <nav id="menu"><a href="#cases">My <span>Work</span></a><a href="#process">Process</a><a href="#faq">FA<span>Q</span></a><a href="#about">About me</a></nav>
+  <button class="book pill">Start a Project</button>
+  <button class="toggle" aria-label="Open menu" aria-controls="menu" aria-expanded="false"><i></i><i></i></button>
+ </header>
+ <h1>Mazharul<br>Haque<br><em>Pallab.</em></h1>
+ <p class="specialties">Video Editing <span>/</span> Ads <span>/</span> Artwork</p>
+ <svg class="seal" viewBox="0 0 104 104" aria-hidden="true"><defs><path id="ring" d="M52 7a45 45 0 1 1-.01 0"/></defs><text><textPath href="#ring" textLength="281">VIDEO CREATOR · EDITOR · PALLAB ·  </textPath></text><path d="M52 35 54 50 68 52 54 54 52 69 50 54 36 52 50 50Z"/></svg>
+
+ <p class="tag">I create product videos and social ads at Motion Studio.</p>
+ </div>
+ <div class="marquee" aria-hidden="true">I’m Pallab. I turn product footage into ads, demos and short videos.</div>
+ <div class="spin">
+  <div class="cube">
+   <article class="face yellow"><p>Projects</p><h2>Brand films</h2><video class="topic-film" src="assets/ms-coffee.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></article>
+   <article class="face orange"><p>Who we edit for</p><h2>Creators</h2><video class="topic-film" src="assets/ms-creator.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></article>
+   <article class="face red"><p>Our craft</p><h2>Storytelling</h2><video class="topic-film" src="assets/ms-rain.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></article>
+   <article class="face black"><p>Motion Studio <span>Video Ads</span></p><img src="assets/wikala.svg" alt=""><h2>Editing &amp;<br>motion design</h2></article>
+  </div>
+ </div>
+ <section class="pallab" aria-label="About Mazharul Haque Pallab" aria-hidden="true">
+  <div>
+   <strong>01 / My expertise</strong>
+   <h2>Video editing <br>&amp; <em>motion.</em></h2>
+   <p class="summary">I edit footage into short ads, matching each cut to the music and the product in focus.</p>
+   <ul class="skills"><li>Video editing</li><li>Motion graphics</li><li>Colour grading</li><li>Sound design</li></ul>
+   <p class="mis">MIS at <b>PRAN-RFL Group</b></p>
+  </div>
+  <div>
+   <strong>02 / My agency</strong>
+   <h2>Motion <br><em>Studio</em></h2>
+   <p class="summary">At Motion Studio, I create product videos and artwork for social campaigns.</p>
+   <ul class="skills"><li>Product ads</li><li>Brand films</li><li>Reels &amp; Shorts</li><li>Ad artwork</li></ul>
+  </div>
+ </section>
+ <img class="portrait" src="assets/gold.webp" alt="A golden bust wrapped in advertising tape" fetchpriority="high">
+ <div class="portal"></div>
+ <img class="symbol" src="assets/wikala.svg" alt="">
+ <div class="audience" id="about">
+  <img src="assets/crowd.webp" decoding="async" fetchpriority="low" alt="The figure in gold stands out among a monochrome crowd in 3D glasses">
+  <canvas aria-hidden="true" width="1088" height="552"></canvas>
+  <h2>Make every frame<br>unforgettable.</h2>
+  <div><strong>At Motion Studio, we create video ads.</strong><p>Send us your footage or a rough idea.</p><p>We’ll find the story, the sound and the right cut.</p></div>
+ </div>
+</div>
+</section>
+<section id="cases" class="scene cases" aria-label="Video formats">
+ <div class="stage">
+  <div class="track">
+   <article class="project yellow"><div><p>SOCIAL VIDEO</p><h2>Short Form</h2></div><div class="stack" aria-hidden="true"><img style="--n:0" src="assets/studio-6.webp" alt=""><img style="--n:1" src="assets/studio-3.webp" alt=""><img style="--n:2" src="assets/studio-7.webp" alt=""><img style="--n:3" src="assets/studio-2.webp" alt=""><img style="--n:4" src="assets/studio-0.webp" alt=""></div></article>
+   <article class="project orange"><div><p>CHANNELS &amp; SERIES</p><h2>Long Form</h2></div><div class="stack" aria-hidden="true"><img style="--n:0" src="assets/studio-0.webp" alt=""><img style="--n:1" src="assets/studio-4.webp" alt=""><img style="--n:2" src="assets/studio-3.webp" alt=""><img style="--n:3" src="assets/studio-5.webp" alt=""><img style="--n:4" src="assets/studio-1.webp" alt=""></div></article>
+   <article class="project red"><div><p>ANIMATION</p><h2>Motion Graphics</h2></div><div class="stack" aria-hidden="true"><img style="--n:0" src="assets/studio-1.webp" alt=""><img style="--n:1" src="assets/studio-2.webp" alt=""><img style="--n:2" src="assets/studio-5.webp" alt=""><img style="--n:3" src="assets/studio-6.webp" alt=""><img style="--n:4" src="assets/studio-4.webp" alt=""></div></article>
+   <div class="gallery" aria-hidden="true"><img src="assets/studio-3.webp" alt=""><img src="assets/studio-4.webp" alt=""><img src="assets/studio-2.webp" alt=""><img src="assets/studio-0.webp" alt=""><img src="assets/studio-1.webp" alt=""><img src="assets/studio-5.webp" alt=""></div>
+   <div class="award"><img src="assets/prize.webp" loading="lazy" decoding="async" alt="A glowing golden studio emblem"></div>
+  </div>
+  <div class="flare"></div>
+ </div>
+</section>
+<section id="process">
+ <div class="heading"><h2>From brief<br>to final cut</h2><p>Four steps to turn your footage<br>into a finished video.</p></div>
+ <div class="journey">
+  <img src="assets/loop.webp" alt=""><img src="assets/curve.webp" alt="">
+  <svg viewBox="0 0 1258 1540" preserveAspectRatio="none" aria-hidden="true">
+   <path id="route" d="M-40 80C60 8 285 53 399 139S551 341 570 448C587 567 554 669 453 710C300 772 279 577 364 526S621 607 818 842C924 968 751 1110 733 1227C715 1345 817 1591 1298 1350"/>
+   <use href="#route" id="gold"/>
+  </svg>
+  <ol>
+   <li><span>01</span><div><h3>Brief</h3><p>Tell us who’s watching, where the video will live and what you want people to remember.</p></div></li>
+   <li><span>02</span><div><h3>Editing</h3><p>We shape the story, cut to the rhythm of the footage and add music, titles and colour.</p></div></li>
+   <li><span>03</span><div><h3>Revisions</h3><p>Watch the first cut and leave time-stamped notes. We refine the pace and polish the details.</p></div></li>
+   <li><span>04</span><div><h3>Delivery</h3><p>You get the final video in the sizes you need, with captions and alternate cuts as agreed.</p></div></li>
+  </ol>
+ </div>
+</section>
+<section id="faq">
+ <h2>Before we<br>start editing</h2>
+ <div class="reviews"></div>
+</section>
+</main>
+<footer>
+ <div><h2>Let’s make your<br>next video.</h2><button class="book pill">Start a Project</button></div>
+ <div class="links">
+  <div><h4>Studio</h4><a href="#about">About us</a><a href="#cases">Our work</a><a href="#process">Process</a><a href="#faq">FAQ</a></div>
+  <div><h4>Explore</h4><button id="watch">Showreel</button><a href="#home">Back to top</a></div>
+ </div>
+ <div class="ribbons" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+</footer>
+<template id="reel"><img src="assets/audience-1.webp" alt=""><img src="assets/audience-2.webp" alt=""><img src="assets/audience-3.webp" alt=""><img src="assets/audience-4.webp" alt=""></template>
+<dialog aria-labelledby="dialog-title">
+ <button class="dismiss" aria-label="Close">×</button>
+ <img src="assets/wikala.svg" alt="" width="44">
+ <h2 id="dialog-title">Start a Project</h2>
+ <div class="detail"></div><video hidden controls playsinline preload="none" src="assets/showreel.mp4" aria-label="Motion Studio demo showreel"></video>
+ <form>
+  <p>Build a project brief to download and share. This demo does not send your details.</p>
+  <label>Your name<input name="name" autocomplete="name" required maxlength="70" pattern=".*\S.*"></label>
+  <label>Email address<input name="email" type="email" required autocomplete="email"></label>
+  <label>Video format<select name="format"><option>Short Form</option><option>Long Form</option><option>Motion Graphics</option><option>Other</option></select></label>
+  <label>Project idea<textarea rows="2" name="idea" required maxlength="1000" placeholder="Audience, platform and length"></textarea></label>
+  <label>Target delivery date<input type="date" name="date" required></label>
+  <button class="pill">Preview brief</button>
+ </form>
+ <button class="pill save" hidden>Download brief</button><button class="pill done" hidden>Done</button>
+</dialog>
+</body>
+</html>
+
+
