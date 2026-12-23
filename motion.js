@@ -222,11 +222,13 @@ function bottomScene(scroll){
  const distance=routeAt(scroll)
  paint(gold,'strokeDashoffset',routeLen-distance)
  labels.forEach(([badge,h,p],i)=>{
-  const amt=ease(distance,markerOffsets[i]-90,markerOffsets[i]+20)
+  const inView=ease(scroll+height,journeyTop+markerCenter[i]+20,journeyTop+markerCenter[i]+height*.28)
+  const revealDistance=Math.max(distance,markerOffsets[i]+380*inView-190)
+  const amt=ease(revealDistance,markerOffsets[i]-90,markerOffsets[i]+20)
   alpha(badge,.46+.54*amt)
   paint(badge,'scale',.72+.28*amt)
-  reveal(h,ease(distance,markerOffsets[i]-34,markerOffsets[i]+108),56)
-  reveal(p,ease(distance,markerOffsets[i]+5,markerOffsets[i]+185),30)
+  reveal(h,ease(revealDistance,markerOffsets[i]-34,markerOffsets[i]+108),56)
+  reveal(p,ease(revealDistance,markerOffsets[i]+5,markerOffsets[i]+185),30)
  })
  const heading=scroll+height-reviewTop
  reviewLines.forEach((el,i)=>reveal(el,ease(heading,height*(.035+.06*i),height*(.31+.06*i)),68))
@@ -327,7 +329,7 @@ function measure(){
  footerHeight=Math.min(height,footer.offsetHeight)
  limit=Math.max(0,document.documentElement.scrollHeight-innerHeight)
  lastIntro=lastCase=lastBottom=-1
- if(mode==='idle')goal=driver=position=scrollY
+ if(mode==='idle')written=goal=driver=position=scrollY
  buildTour()
  draw(position)
 }
@@ -393,7 +395,7 @@ function impulse(delta,precise=false){
 }
 function navigate(hash){
  stop()
- const y=hash==='#about'?profileStart+profileSpan*.5:hash==='#process'?processTop:$(hash).offsetTop
+ const y=hash==='#about'?profileStart+profileSpan*.5:hash==='#process'?processTop:hash==='#faq'?reviewTop:$(hash).offsetTop
  if(reduce.matches){commit(y);return}
  mode='link'
  anchor={from:position,to:bounded(y),start:performance.now(),duration:Math.min(1820,590+Math.sqrt(Math.abs(position-y)/height)*313)}
@@ -428,7 +430,7 @@ addEventListener('keydown',e=>{
 // accessibility navigation and external changes of scroll position.
 addEventListener('scroll',()=>{
  const y=scrollY
- if(Math.abs(y-written)<.6)return
+ if(Math.abs(y-written)<.6 && Math.abs(y-position)<.6)return
  if(mode!=='idle'){stop();return}
  written=position=driver=goal=y
  draw(y)

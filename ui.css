@@ -46,7 +46,8 @@ input{display:block;width:100%;border:1px solid #15120033;background:#fff;border
 dialog .pill{margin-top:24px;font-size:15px;width:100%}
 [hidden]{display:none!important}
 html:has(dialog[open]){overflow:hidden}
-.hero{z-index:2;pointer-events:none} .hero header, @media(min-aspect-ratio:19/10){
+.hero{z-index:2;pointer-events:none} .hero header{pointer-events:auto}
+@media(min-aspect-ratio:19/10){
  h1{font-size:11svh;top:12%}
  .posters{scale:1 .85}
  .posters div:nth-child(5){--y:70%}
@@ -160,3 +161,24 @@ html:has(dialog[open]){overflow:hidden}
 }
 
 @media(min-width:721px),(min-width:601px) and (orientation:landscape){.journey li:first-child div{left:14.4vw}.journey li:nth-child(3) div{right:7vw}}
+
+.hero[inert] header{pointer-events:none}
+dialog{max-height:90dvh;overflow:auto;overscroll-behavior:contain}
+.review.open .quote{padding:2.5% 4%;line-height:1.32}
+.review.open .folder{top:76%}
+.review.open .client{bottom:4%;font-size:clamp(17px,1.65vw,32px)}
+@media(max-width:900px){
+ .review.open .quote{padding:10px 4%;font-size:14px}
+ .review{min-height:216px}
+ .flag{width:24px;height:30px;font-size:18px}
+ .stars{font-size:13px}
+}
+@media(max-height:480px){nav.open{max-height:calc(100svh - 70px);overflow:auto}}
+
+.hero header a,.hero header button{touch-action:manipulation}
+@media(max-width:720px){nav.open a{min-height:44px}}
+@media(min-width:601px) and (max-width:760px) and (orientation:landscape){
+ .hero .brand{font-size:18px}
+ .hero nav{font-size:13px;gap:2vw}
+ .hero header .pill{font-size:11px}
+}

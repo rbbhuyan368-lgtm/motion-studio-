@@ -63,6 +63,7 @@ function present(label,text,booking=false){
  form.hidden=!booking
  done.hidden=booking
  if(!modal.open)modal.showModal()
+ modal.scrollTop=0
 }
 all('.book').forEach(b=>b.onclick=()=>{
  const today=new Date()
